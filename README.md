@@ -45,10 +45,11 @@ All three architectures share the exact same hyperparameters (`input_size=25`, `
 
 ## 🔍 Key Findings
 
-**Impact of Piecewise-Linear RUL Capping (30.77 → 16.69 RMSE):**
+**Impact of Piecewise-Linear RUL Capping:**
 
 - Healthy engines early in their lifecycle (RUL > 125) exhibit no measurable physical wear in sensor telemetry. Under uncapped targets, models hit a prediction ceiling around ~144 cycles on healthy engines while tracking near-failure engines (RUL < 50) closely.
-- Capping training and evaluation targets at 125 cycles aligns the regression objective with observable physical degradation, cutting Test RMSE by ~43%.
+- Capping training targets at 125 cycles aligns the regression objective with observable physical degradation.
+- The capped scores (best: 16.69 RMSE) are measured against capped test targets, while the uncapped scores (best: 29.12 RMSE) are measured against the real ones. The two tables use different scales, so they shouldn't be compared directly.
 
 **Gated Memory vs. Multi-Regime Noise:**
 
